@@ -1,0 +1,42 @@
+# Phương pháp đo
+
+## Chỉ số
+
+| Chỉ số | Định nghĩa |
+|---|---|
+| Throughput | Số byte Server nhận / thời gian nhận đo tại Server (10 s mỗi phép đo) |
+| Mất trên kênh (UDP) | 1 − (gói Server nhận / gói Client gửi thành công vào ngăn xếp) |
+| Mất tại nguồn | Số lần gửi bị từ chối (bộ đệm đầy) / tổng số lần gửi |
+| RTT | Thời gian khứ hồi đo bằng `micros()` ở Client (độ trễ một chiều ≈ RTT/2) |
+| η | Throughput đo / throughput lý thuyết (mô hình 802.11 DCF, 2 chặng, 65 Mbps) |
+
+## Chế độ UDP
+
+- **Bão hòa**: gửi nhanh nhất có thể (cho biết năng lực tối đa của thiết bị).
+- **Giới hạn tốc độ** (4 Mbps): phản ánh gần hơn tình trạng của kênh.
+
+## Độ trễ
+
+Gói thăm dò cách nhau 20 ms + ngẫu nhiên 0–110 ms (`LAT_JITTER_MS`) để không đồng bộ pha với chu kỳ beacon của AP.
+200 mẫu mỗi lần chạy (E6: 100; E7: 300). Báo cáo trung bình, p50, p95, p99.
+
+## R-UDP
+
+Mỗi gói được đánh số; Server echo lại làm ACK. Nếu sau RTO = 40 ms chưa có ACK thì gửi lại, tối đa 6 lần; quá 6 lần coi là mất.
+
+## Mô hình lý thuyết
+
+`T_ex(L) = DIFS + (CWmin/2)·σ + T_PPDU(L) + SIFS + T_ACK`; `S_UDP = 8L / (h · T_ex)`, h = 2 chặng.
+σ = 9 µs, SIFS = 10 µs, DIFS = 28 µs, CWmin = 15, MCS7 HT20 GI 800 ns, không A-MPDU.
+Kết quả: UDP 1472 B = 15,76 Mbps; TCP 1460 B = 12,42 Mbps; 1 chặng UDP 1472 B = 31,53 Mbps.
+
+## Quy trình đo
+
+- Mỗi lần lặp, thứ tự các nhóm đo được xáo trộn ngẫu nhiên (`--seed`).
+- Cả hai board được đặt `WIFI_PS_NONE` (tắt modem-sleep) trừ thí nghiệm E5; lệnh `PS` ghi lại chế độ thực của cả hai board.
+- Khi mở cổng COM, DevKit có thể bị reset; `serial_logger.py` mở cổng với DTR/RTS tắt và chờ 8 s cho board khởi động.
+- Router nhà trọ: kênh 8, không can thiệp cấu hình; đo từ tối 15/12 đến rạng sáng 16/12/2026.
+
+## Hạn chế
+
+Xem mục "Lưu ý và hạn chế" trong README.

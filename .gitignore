@@ -1,0 +1,15 @@
+# Mat khau WiFi that - KHONG commit
+firmware/*/config.h
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Du lieu thu thu nghiem / demo
+data/raw_test/
+data_demo/
+figs_demo/
+# He dieu hanh / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.bak

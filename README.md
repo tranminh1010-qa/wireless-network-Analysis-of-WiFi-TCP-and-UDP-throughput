@@ -13,7 +13,7 @@ TCP và UDP trên WiFi (802.11n, 2,4 GHz) bằng hai ESP32 (Server + Client) k�
 > and compares them with an 802.11 DCF model. A custom ACK-and-retransmit protocol (R-UDP) is included.
 > All raw data, scripts, figures and the IEEE-style report are in this repository.
 
-Nhóm: **Nguyễn Bá Quân** · **Trần Anh Minh**
+Nhóm: **Nguyễn Bá Quân** (24022905) · **Trần Anh Minh** (24022891)
 
 ## Kết quả chính
 

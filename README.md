@@ -25,7 +25,7 @@ Dữ liệu thật thu ngày 15–16/12/2026 (232 phép đo throughput, 200 phé
 | UDP tải đặt 4 Mbps | ≥ 500 B: nhận 3,5–4,0 Mbps; thiếu tại Server 60% (100 B) → 0,6% (1250 B); ở 100 B Client chỉ gửi thực 2,64 Mbps |
 | Throughput TCP (100 → 1472 B) | 0,33 → 1,6–2,0 Mbps (13–25% lý thuyết); không mất dữ liệu |
 | RSSI ≤ −70 dBm | TCP ≈ 0,35 Mbps, UDP gần như sụp đổ; kênh điều khiển bắt đầu đứt dưới −75 dBm |
-| RTT (gói 100 B, sóng tốt) | UDP ≈ 10 ms, R-UDP ≈ 10 ms, TCP ≈ 13 ms (trung bình) |
+| RTT (gói 100 B, P0) | trung vị UDP ≈ 9,5 ms, R-UDP ≈ 9,4 ms, TCP ≈ 12,6 ms (E7) |
 | Modem-sleep bật | RTT tăng ×11–15 (≈ 150–170 ms), throughput không đổi |
 | Nagle bật (TCP, ghi 2 lần) | RTT 16 → 174 ms |
 | Công suất phát 2 → 19,5 dBm (ở P0) | Không có ảnh hưởng đo được |

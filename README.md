@@ -21,8 +21,8 @@ Dữ liệu thật thu ngày 15–16/12/2026 (232 phép đo throughput, 200 phé
 
 | Nội dung | Kết quả |
 |---|---|
-| Throughput UDP (gói 1000 B, gửi bão hòa) | 7,68 Mbps (≈ 60% lý thuyết 2 chặng), mất 28% trên kênh + 46% tại nguồn |
-| Throughput UDP giới hạn 4 Mbps (≥ 500 B) | 3,5–4,0 Mbps; mất 60% (100 B) → 0,6% (1250 B) |
+| Throughput UDP (gói 1000 B, gửi bão hòa) | 7,68 Mbps (≈ 60% lý thuyết 2 chặng); 46% lần gửi bị từ chối tại Client, thiếu 28% tại Server |
+| UDP tải đặt 4 Mbps | ≥ 500 B: nhận 3,5–4,0 Mbps; thiếu tại Server 60% (100 B) → 0,6% (1250 B); ở 100 B Client chỉ gửi thực 2,64 Mbps |
 | Throughput TCP (100 → 1472 B) | 0,33 → 1,6–2,0 Mbps (13–25% lý thuyết); không mất dữ liệu |
 | RSSI ≤ −70 dBm | TCP ≈ 0,35 Mbps, UDP gần như sụp đổ; kênh điều khiển bắt đầu đứt dưới −75 dBm |
 | RTT (gói 100 B, sóng tốt) | UDP ≈ 10 ms, R-UDP ≈ 10 ms, TCP ≈ 13 ms (trung bình) |
@@ -106,7 +106,8 @@ Payload UDP lớn nhất không phân mảnh là 1472 B (1500 − 20 IP − 8 UD
 
 - Router là của nhà trọ dùng chung, kênh 8 không điều chỉnh được; số liệu đặc trưng cho môi trường và thời điểm đo.
 - Mỗi điểm lặp 3 lần nên khoảng tin cậy còn rộng; P4, P5 thiếu một số nhóm do kênh điều khiển đứt khi RSSI < −70 dBm.
-- Mất gói UDP bão hòa gồm cả tràn bộ đệm tại nguồn, không chỉ mất trên kênh.
+- "Thiếu tại Server" gộp mọi điểm rơi gói sau khi rời ứng dụng (bộ đệm Client, AP, vô tuyến, Server), không đồng nghĩa mất trên kênh.
+- R-UDP: không thiếu phản hồi đến P3 (≈ −67 dBm) nhưng vẫn thiếu 13,5% ở ≈ −76 dBm.
 - Độ nhạy thu theo MCS trong mô hình chỉ có MCS0 và MCS7 từ datasheet; MCS1–6 là nội suy.
 - Chưa đo năng lượng tiêu thụ. Chi tiết: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 

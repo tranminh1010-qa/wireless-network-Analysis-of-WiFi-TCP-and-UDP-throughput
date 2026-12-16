@@ -5,15 +5,17 @@
 | Chỉ số | Định nghĩa |
 |---|---|
 | Throughput | Số byte Server nhận / thời gian nhận đo tại Server (10 s mỗi phép đo) |
-| Mất trên kênh (UDP) | 1 − (gói Server nhận / gói Client gửi thành công vào ngăn xếp) |
-| Mất tại nguồn | Số lần gửi bị từ chối (bộ đệm đầy) / tổng số lần gửi |
+| Thiếu tại Server sau khi gửi thành công (UDP) | 1 − (gói Server nhận / gói Client gửi thành công vào ngăn xếp); gộp mọi điểm rơi gói sau ứng dụng |
+| Gửi bị từ chối tại Client | Số lần gửi bị từ chối (bộ đệm đầy) / tổng số lần thử gửi |
+| Tốc độ Client gửi thực | Byte gửi thành công × 8 / thời gian đo (khác tải đặt khi gói nhỏ) |
+| Thiếu phản hồi (độ trễ) | Yêu cầu không nhận được echo/ACK, đếm ở Client |
 | RTT | Thời gian khứ hồi đo bằng `micros()` ở Client (độ trễ một chiều ≈ RTT/2) |
 | η | Throughput đo / throughput lý thuyết (mô hình 802.11 DCF, 2 chặng, 65 Mbps) |
 
 ## Chế độ UDP
 
 - **Bão hòa**: gửi nhanh nhất có thể (cho biết năng lực tối đa của thiết bị).
-- **Giới hạn tốc độ** (4 Mbps): phản ánh gần hơn tình trạng của kênh.
+- **Tải đặt 4 Mbps**: tải mục tiêu; ở gói nhỏ Client không đạt được (100 B: gửi thực 2,64 Mbps).
 
 ## Độ trễ
 
@@ -22,7 +24,8 @@ Gói thăm dò cách nhau 20 ms + ngẫu nhiên 0–110 ms (`LAT_JITTER_MS`) đ�
 
 ## R-UDP
 
-Mỗi gói được đánh số; Server echo lại làm ACK. Nếu sau RTO = 40 ms chưa có ACK thì gửi lại, tối đa 6 lần; quá 6 lần coi là mất.
+Mỗi gói được đánh số; Server echo lại làm ACK. Nếu sau RTO = 40 ms chưa có ACK thì gửi lại, tối đa 6 lần; quá 6 lần coi là thiếu phản hồi.
+RTT tính từ lần gửi đầu tiên đến khi nhận ACK đúng số thứ tự (gồm cả thời gian chờ và gửi lại).
 
 ## Mô hình lý thuyết
 

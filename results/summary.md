@@ -25,7 +25,7 @@ Mo hinh ly thuyet: R_phy = 65.0 Mbps, 2 chang qua AP, khong A-MPDU. UDP 1472 B -
 | 1472 | 0.13 | 0.39 |
 
 ## E1 - Mat goi UDP (%)
-| size | che do | mat tren kenh | mat tai nguon |
+| size | che do | thieu tai Server sau khi gui thanh cong | gui bi tu choi tai Client |
 |---|---|---|---|
 | 100 | UDP | 60.56 | 16.55 |
 | 250 | UDP | 55.85 | 20.97 |

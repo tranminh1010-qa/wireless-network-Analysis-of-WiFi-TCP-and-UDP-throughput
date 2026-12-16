@@ -190,7 +190,7 @@ def fig_loss_size(thr, out, made, md):
     if d.empty:
         return
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), sharey=False)
-    md.append("\n## E1 - Mat goi UDP (%)\n| size | che do | mat tren kenh | mat tai nguon |\n|---|---|---|---|\n")
+    md.append("\n## E1 - Mat goi UDP (%)\n| size | che do | thieu tai Server sau khi gui thanh cong | gui bi tu choi tai Client |\n|---|---|---|---|\n")
     for ax, (mode, title) in zip(axes, [("UDP", "UDP bão hòa (gửi nhanh nhất)"),
                                         ("UDP (giới hạn)", "UDP giới hạn tốc độ")]):
         g = d[d["mode"] == mode]
@@ -199,15 +199,17 @@ def fig_loss_size(thr, out, made, md):
         sizes = sorted(g["size"].unique()); x = np.arange(len(sizes)); w = 0.38
         ch = [ci95(g[g["size"] == s]["loss_pct"]) for s in sizes]
         src = [ci95(g[g["size"] == s]["src_fail_pct"]) for s in sizes]
-        ax.bar(x - w / 2 - 0.01, [c[0] for c in ch], w, yerr=[c[1] for c in ch], capsize=2,
-               color="#257de0", label="Mất trên kênh (đã gửi, không tới)")
-        ax.bar(x + w / 2 + 0.01, [c[0] for c in src], w, yerr=[c[1] for c in src], capsize=2,
-               color="#f47230", label="Mất tại nguồn (bộ đệm đầy)")
+        clip = lambda cs: [[min(c[1], c[0]) for c in cs], [min(c[1], 100 - c[0]) for c in cs]]
+        ax.bar(x - w / 2 - 0.01, [c[0] for c in ch], w, yerr=clip(ch), capsize=2,
+               color="#257de0", label="Thiếu tại Server (sau khi Client gửi thành công)")
+        ax.bar(x + w / 2 + 0.01, [c[0] for c in src], w, yerr=clip(src), capsize=2,
+               color="#f47230", label="Gửi bị từ chối tại Client (bộ đệm đầy)")
         ax.set_xticks(x, sizes); ax.set_xlabel("Kích thước gói (byte)"); ax.set_title(title, fontsize=10)
-        ax.set_ylabel("Tỉ lệ mất gói (%)")
+        ax.set_ylabel("Tỉ lệ (%)"); ax.set_ylim(0, 100)
         for s, c, r in zip(sizes, ch, src):
             md.append(f"| {s} | {mode} | {c[0]:.2f} | {r[0]:.2f} |\n")
-    axes[0].legend(fontsize=8)
+    h, lb = axes[0].get_legend_handles_labels()
+    fig.legend(h, lb, loc="lower center", ncol=2, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.06))
     save(fig, out, "fig2_loss_vs_size.png", made)
 
 
@@ -335,7 +337,7 @@ def fig_rudp_rssi(lat, out, made):
         axes[0].plot(m["r"], m["p95"] / 1000, marker="o", color=COL[p], label=LBL[p])
         axes[1].plot(m["r"], 100 - m["loss"], marker="o", color=COL[p], label=LBL[p])
     axes[0].set_ylabel("RTT p95 (ms)"); axes[0].set_yscale("log")
-    axes[1].set_ylabel("Tỉ lệ gói tới đích (%)")
+    axes[1].set_ylabel("Yêu cầu nhận được phản hồi (%)")
     for ax in axes:
         ax.set_xlabel("RSSI client (dBm)")
     axes[0].legend(fontsize=8)

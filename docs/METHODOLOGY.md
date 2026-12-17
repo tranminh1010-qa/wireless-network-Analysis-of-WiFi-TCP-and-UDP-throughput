@@ -24,8 +24,16 @@ Gói thăm dò cách nhau 20 ms + ngẫu nhiên 0–110 ms (`LAT_JITTER_MS`) đ�
 
 ## R-UDP
 
-Mỗi gói được đánh số; Server echo lại làm ACK. Nếu sau RTO = 40 ms chưa có ACK thì gửi lại, tối đa 6 lần; quá 6 lần coi là thiếu phản hồi.
+Mỗi gói được đánh số; Server echo lại làm ACK. Client chờ ACK tối đa 40 ms cho mỗi lần gửi; mỗi yêu cầu được gửi tối đa 6 lần (1 lần đầu + tối đa 5 lần gửi lại); hết 6 lần vẫn không có ACK thì coi là thiếu phản hồi.
 RTT tính từ lần gửi đầu tiên đến khi nhận ACK đúng số thứ tự (gồm cả thời gian chờ và gửi lại).
+
+## Ghi chú về gói 1472 B
+
+Ở cấu hình 1472 B, Server ghi nhận 1460 B trên mỗi gói được đếm (mọi lượt UDP 1472 B). Throughput tính theo byte Server thực nhận nên thấp hơn khoảng 0,8% so với kích thước cấu hình; số gói và tỉ lệ thiếu không bị ảnh hưởng. Nguyên nhân có thể là giới hạn bộ đệm gửi của WiFiUDP trong arduino-esp32 (chưa kiểm chứng).
+
+## Phân vị độ trễ
+
+Phân vị (p50, p95, p99) được tính trên các yêu cầu có phản hồi của từng lượt đo, rồi lấy trung bình các lượt. Tổng: 40.600 lượt thăm dò = 40.286 có RTT hợp lệ + 314 thiếu phản hồi.
 
 ## Mô hình lý thuyết
 
